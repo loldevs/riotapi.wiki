@@ -26,12 +26,51 @@ You may find yourself in a position where you need to serialize your own objects
 
 Usually, adding the `@Serialization` annotation is all you need. It contains the following attributes, though all of them are optional
 
-Attribute | Description | If Not Set | Example
-----------|-------------|------------|----------
-name | The fully qualified name for this class | The class will be serialized as an anonymous object, and during deserialization, only an AnonymousAmfObject will be returned | name="com.riotgames.platform.account.AccountException"
-noncanonicalName | Names which are also accepted during deserialization | Only `name` will be accepted for deserialization | noncanonicalNames={"com.riotgames.platform.account.AccountSaveFailedException"}
-dynamic | Sets the dynamic flag for this object, meaning that optional fields outside the trait definition may be serialized and deserialized | No attempt is made to mark the object as dynamic or read additional fields after the standard object body | dynamic=true
-externalizable | The object does not follow the standard serialization and deserialization process. Objects that set this field should either implement `Externalizable` or set custom (de)serializers (see below) | The object will be serialized and deserialized in the standard format | externalizable = true
-deserializeOnly | The `@Serialization` annotation is ignored during serialization | The `@Serialization` annotation is not ignored | deserializeOnly=true
-amf3Serializer/amf0Serializer | The serializer for each protocol version. A new instance of this is created whenever an object of this type is serialized | The standard Amf3ObjectSerializer/Amf0ObjectSerializer is used | amf3Serializer = AmfObject.AmfObjectAmf3Serializer.class
-amf3Deserializer/amf0Deserializer | Like above, but for the deserialization process | Like above | amf3Deserializer = AmfObject.AmfObjectAmf3Deserializer.class
+## Attribute `name`
+### Description
+The fully qualified name for this class.
+### If Not Set
+The class will be serialized as an anonymous object, and during deserialization, only an AnonymousAmfObject will be returned
+### Example
+name="com.riotgames.platform.account.AccountException"
+
+## Attribute `noncanonicalName`
+### Description
+Names which are also accepted during deserialization
+### If Not Set
+Only `name` will be accepted for deserialization
+### Example
+noncanonicalNames={"com.riotgames.platform.account.AccountSaveFailedException"}
+
+## Attribute `dynamic`
+### Description
+Sets the dynamic flag for this object, meaning that optional fields outside the trait definition may be serialized and deserialized
+### If Not Set
+No attempt is made to mark the object as dynamic or read additional fields after the standard object body
+
+## Attribute `externalizable`
+### Description
+The object does not follow the standard serialization and deserialization process. Objects that set this field should either implement `Externalizable` or set custom (de)serializers (see below)
+### If Not Set
+The object will be serialized and deserialized in the standard format
+
+## Attribute `deserializeOnly`
+### Description 
+The `@Serialization` annotation is ignored during serialization
+### If Not Set
+The `@Serialization` annotation is not ignored 
+
+## Attributes `amf3Serializer`, `amf0Serializer`, `amf3Deserializer`, `amf0Deserializer`
+### Description
+The (de)serializer for each protocol version. A new instance of this is created whenever an object of this type is (de)serialized
+### If Not Set
+The standard object serializer/deserializer is used
+### Example
+amf3Serializer = AmfObject.AmfObjectAmf3Serializer.class
+
+
+Other classes of interest might be: 
+* `@AmfType` - The type marker for this object (by default, a specific OBJECT marker is sent)
+* `@JsonSerialization` - The marked field is read as a string, and then parsed as JSON
+* `@NoSerialization` - The marked field is excluded from serialization and deserialization
+* `@SerializedName` - If the field name differs from the name the server expects, you can set the serialized name with this
