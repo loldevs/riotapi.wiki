@@ -7,6 +7,7 @@ LoginQueue queue = new LoginQueue(Shard.EUW);
 String authToken = queue.waitInQueueBlocking("Username", "password");
 ```
 
+
 If you prefer async calls, `waitInQueue(username, password)` returns an (already running) QueueTimer, which polls the login queue until you are finished. `QueueTimer.isFinished()` tells you whether you are through the queue, `QueueTimer.getPosition()` returns your current position in the queue, and `QueueTimer.await()` blocks until you are through the queue and then returns the auth token.
 
 ```java
