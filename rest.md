@@ -32,4 +32,9 @@ Note how there is no limit as to how many limits you can specify.
 
 ThrottledApiHandler supports exactly the same methods as the regular ApiHandler, however every method will return a Future<T> instead, where T would be the type that ApiHandler would have returned. As soon as the method is called, the request is scheduled. If all rate limits permit execution of the request, it will be executed immediately, otherwise, it will be executed once all limits permit and no other request is in the queue before this one. The get()-method of the Future will block until the request is returned.
 
+```java
+Future<Long> summoner = handler.getSummonerId("Froggen");
+RankedStats stats = handler.getRankedStats(summoner.get()).get(1, TimeUnit.SECONDS); // Wait at most one second
+```
+
 Since ThrottledApiHandler uses an internal Timer, you should invoke `handler.close()` when you are done using it (it implements Autocloseable, so try-with-resources works too). After this point, while some requests are still executed, no guarantees are made whether Future.get() will return or not.
