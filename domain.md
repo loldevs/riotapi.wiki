@@ -27,58 +27,14 @@ You may find yourself in a position where you need to serialize your own objects
 Usually, adding the `@Serialization` annotation is all you need. It contains the following attributes, though all of them are optional
 
 
-
-### Attribute `name`
-#### Description
-The fully qualified name for this class.
-#### If Not Set
-The class will be serialized as an anonymous object, and during deserialization, only an AnonymousAmfObject will be returned
-#### Example
-name="com.riotgames.platform.account.AccountException"
-
-
-
-### Attribute `noncanonicalName`
-#### Description
-Names which are also accepted during deserialization
-#### If Not Set
-Only `name` will be accepted for deserialization
-#### Example
-noncanonicalNames={"com.riotgames.platform.account.AccountSaveFailedException"}
-
-
-
-### Attribute `dynamic`
-#### Description
-Sets the dynamic flag for this object, meaning that optional fields outside the trait definition may be serialized and deserialized
-#### If Not Set
-No attempt is made to mark the object as dynamic or read additional fields after the standard object body
-
-
-
-### Attribute `externalizable`
-#### Description
-The object does not follow the standard serialization and deserialization process. Objects that set this field should either implement `Externalizable` or set custom (de)serializers (see below)
-#### If Not Set
-The object will be serialized and deserialized in the standard format
-
-
-
-### Attribute `deserializeOnly`
-#### Description 
-The `@Serialization` annotation is ignored during serialization
-#### If Not Set
-The `@Serialization` annotation is not ignored 
-
-
-
-### Attributes `amf3Serializer`, `amf0Serializer`, `amf3Deserializer`, `amf0Deserializer`
-#### Description
-The (de)serializer for each protocol version. A new instance of this is created whenever an object of this type is (de)serialized
-#### If Not Set
-The standard object serializer/deserializer is used
-### Example
-amf3Serializer = AmfObject.AmfObjectAmf3Serializer.class
+Attribute|Description|If Not Set|
+----|----|----
+name | The fully qualified name for this class. | The class will be serialized as an anonymous object, and during deserialization, only an AnonymousAmfObject will be returned 
+noncanonicalName | Names which are also accepted during deserialization | Only `name` will be accepted for deserialization
+dynamic | Sets the dynamic flag for this object, meaning that optional fields outside the trait definition may be serialized and deserialized | No attempt is made to mark the object as dynamic or read additional fields after the standard object body
+externalizable | The object does not follow the standard serialization and deserialization process. Objects that set this field should either implement `Externalizable` or set custom (de)serializers (see below) | The object will be serialized and deserialized in the standard format
+deserializeOnly | The `@Serialization` annotation is ignored during serialization | The `@Serialization` annotation is not ignored 
+amf3Serializer, amf0Serializer, amf3Deserializer, amf0Deserializer | The (de)serializer for each protocol version. A new instance of this is created whenever an object of this type is (de)serialized | The standard object serializer/deserializer is used
 
 
 
