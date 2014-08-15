@@ -36,3 +36,5 @@ Submit InProgressGames to the pool via `GamePool.submit()`. This will poll the g
 The format for chunks and keyframes is currently unknown. Therefore, the Chunk and Keyframe objects right now are only a thin wrapper around byte[]. See [leaguespec](https://github.com/loldevs/leaguespec) for current discussion and research.
 
 `SpectatedGame.getKeyframe(id)` and `SpectatedGame.getChunk(id)` retrieve the specified chunk. For file-based games, this method will return immediately. For in-progress games, this will block until the chunk or keyframe has been polled (Remember that this means that if you don't submit the game to a GamePool and don't schedule any polling yourself, those methods will never return). Again, if you prefer async calls, `InProgressGame.getFutureKeyFrame(id)` and `InProgressGame.getFutureChunk(id)` return futures.
+
+If you want to see if a chunk or keyframe has been already loaded, `InProgressGame.isChunkLoaded(id)` (and the keyframe equivalent) return true if the respective chunk has been loaded. If true, getChunk(id) is guaranteed to return immediately. 
