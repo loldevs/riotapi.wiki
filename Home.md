@@ -40,4 +40,4 @@ Plans are to get this project up into maven central at some point. For now, you 
 You can import every module independently by prefixing the module name with `riotapi.` and using that as artifactId (e.g. rest would become riotapi.rest). Alternatively, you can import everything with the aggregator module, using plain `riotapi` as the artifactId.
 
 # Getting help / Talk to us
-You can find us in [##loldevs on freenode](ircs://freenode.net:6697/%23%23loldev)
+You can find us in ircs://freenode.net:6697/%23%23loldev
