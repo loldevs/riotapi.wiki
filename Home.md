@@ -9,6 +9,7 @@ riotapi is a Java 8 API that tries to bring you an interface to all League of Le
 |[rest](./rest) | The official rest API provided by Riot. Includes an unthrottled handler as well as a throttled, asynchronous handler with configurable rate limits |
 |[rtmp](./rtmp) | The part that makes the client run. |
 |[spectator](./spectator) | Spectate games. Supports loading spectator files (.rofl) and streaming via the rest API. For non-featured games, you will need to provide a decryption key, which can be retrieved via RTMP |
+|[xmpp](./xmpp) | Connect to the chat server. A basic wrapper that takes care of menial tasks such as channel name encoding |
 
 See the modules' subpages for more information.
 
