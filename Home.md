@@ -28,7 +28,7 @@ Other dependencies include:
 | JUnit | For tests only |
 
 # Integration
-Plans are to get this project up into maven central at some point. For now, you will need to place it in your local maven cache manually, at which point importing it becomes as easy as adding a dependency to your pom.xml:
+We are on Sonatype's Maven Central. Just add the following entry to your dependencies, and you should be good to go.
 
 ```
         <dependency>
@@ -38,7 +38,7 @@ Plans are to get this project up into maven central at some point. For now, you 
         </dependency>
 ```
 
-You can import every module independently by prefixing the module name with `riotapi.` and using that as artifactId (e.g. rest would become riotapi.rest). Alternatively, you can import everything with the aggregator module, using plain `riotapi` as the artifactId.
+You can import every module independently by prefixing the module name with `riotapi.` and using that as artifactId (e.g. rest would become riotapi.rest). ~Alternatively, you can import everything with the aggregator module, using plain `riotapi` as the artifactId.~ Apparently that doesn't work. We are going to figure something out.
 
 # Getting help / Talk to us
 You can find us in ##loldev on freenode
