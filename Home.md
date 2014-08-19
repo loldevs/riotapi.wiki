@@ -38,7 +38,8 @@ We are on Sonatype's Maven Central. Just add the following entry to your depende
         </dependency>
 ```
 
-You can import every module independently by prefixing the module name with `riotapi.` and using that as artifactId (e.g. rest would become riotapi.rest). ~Alternatively, you can import everything with the aggregator module, using plain `riotapi` as the artifactId.~ Apparently that doesn't work. We are going to figure something out.
+You can import every module independently by prefixing the module name with `riotapi.` and using that as artifactId (e.g. rest would become riotapi.rest).
+~~Alternatively, you can import everything with the aggregator module, using plain `riotapi` as the artifactId.~~ Apparently that doesn't work. We are going to figure something out.
 
 # Getting help / Talk to us
 You can find us in ##loldev on freenode
