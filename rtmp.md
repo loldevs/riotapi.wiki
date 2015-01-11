@@ -36,7 +36,7 @@ Look [here](https://github.com/loldevs/leaguespec/wiki/RTMP-Service-Methods) for
 The classes in [rtmp.services](https://github.com/loldevs/riotapi/tree/master/rtmp/src/main/java/net/boreeas/riotapi/rtmp/services) implement synchronous calls to their respective services. The simplest way to access such a service wrapper is via RtmpClient - each Service class has an instance in there.
 
 ```java
-GameService gameService = client.getGameService();
+GameService gameService = client.gameService;
 List<PracticeGame> customGames = gameService.listAllPracticeGames();
 ```
 
