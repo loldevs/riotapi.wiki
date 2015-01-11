@@ -41,7 +41,7 @@ List<PracticeGame> customGames = gameService.listAllPracticeGames();
 ```
 
 ## Asynchronous
-If you prefer async calls, you will want to use `RtmpClient.sendRpc()`. By default, this method takes for arguments: The endpoint, the service, the method name and the args. Since the endpoint is always my-rtmps, an overloaded version exists, taking only service, method and args:
+If you prefer async calls, you will want to use `RtmpClient.sendRpc()`. By default, this method takes four arguments: The endpoint, the service, the method name and the args. Since the endpoint is always my-rtmps, an overloaded version exists, taking only service, method and args:
 
 ```java
 int invokeId = client.sendRpc(GameService.SERVICE, "listAllPracticeGames");
